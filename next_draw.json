@@ -1,5 +1,7 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "time": "15:00",
-  "tz": "Asia/Bangkok"
+  "tz": "Asia/Bangkok",
+  "manual": true,
+  "note": "GLO moved the 16 Dec 2026 draw to 17 Dec 2026 (royal cremation ceremony). The 1 Jan 2027 draw moves to 2 Jan (already a built-in rule)."
 }
