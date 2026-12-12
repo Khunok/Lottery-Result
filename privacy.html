@@ -23,7 +23,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="muted">A Thousand Dreams (Android &amp; iOS) · by Khun Tech · Effective date: 20 November 2026</p>
+  <p class="muted">A Thousand Dreams (Android &amp; iOS) · by Khun Tech · Effective date: 12 December 2026</p>
 
   <p>A Thousand Dreams ("the app") is a dream dictionary and Thai Government Lottery results app. This policy explains what happens to your information when you use the app. The Android and iOS versions work differently, so each is described below.</p>
 
@@ -32,6 +32,9 @@
     <li>No accounts and no sign-in. We never ask for your name, email, phone number or location.</li>
     <li>Ticket numbers you type or scan are checked on your device and are never sent anywhere.</li>
     <li><b>Android:</b> shows ads from Google AdMob and can receive result notifications through Firebase Cloud Messaging. Both use device identifiers (details below).</li>
+    <li><b>Android:</b> counts how the app is used (which screens are opened, ad and share events) with Google Analytics for Firebase — without ticket numbers and without the advertising ID (details below).</li>
+    <li>Tickets you choose to save ("My tickets") stay on your device only and are checked there; they are never uploaded.</li>
+    <li>Pictures you share (a dream card or a result) are made on your device and go only to the app you choose in the share menu.</li>
     <li><b>iOS:</b> no ads, no analytics and no tracking.</li>
     <li><b>iOS:</b> draw-day notifications (if you turn them on) are scheduled locally on your device; no push token is created or sent.</li>
     <li><b>iOS:</b> tickets you choose to save, starred cards and recently viewed cards stay on your device only and are deleted with the app.</li>
@@ -45,16 +48,20 @@
   <p>So that new results can reach your phone as soon as they are published, the Android app registers with Firebase Cloud Messaging, a Google service. This creates a Firebase installation ID and a push token for your device and subscribes it to the general "draw results" topic. These are used only to deliver the results to the app and to show a notification if you have notifications turned on. They are not linked to your identity and are not used for advertising. You can turn notifications off in the app or in Android Settings. See the
   <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</p>
 
+  <h2>Android: usage statistics (Google Analytics for Firebase)</h2>
+  <p>To learn which parts of the app are used and to keep ads within healthy limits, the Android app sends a few anonymous events to Google Analytics for Firebase: the screen that was opened, when an ad was shown, clicked or paused, when a card or result was shared (only the kind: "card" or "result"), and taps on the card for our other app (MyaThai Calendar). With these events Google receives an app-instance ID and general device information (such as model, operating system, app version and approximate country). Ticket numbers, saved tickets, search text and dream entries are never sent. The advertising ID is not collected for analytics and ad-personalisation signals are turned off, so these events are not used for advertising. See the
+  <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</p>
+
   <h2>Camera</h2>
   <p>The app asks for camera access only so you can scan the code on the front of your lottery ticket. The camera image is processed on your device to read the code and is never saved or sent anywhere. You can turn camera access off at any time in your phone's settings and still type the ticket number by hand.</p>
 
   <h2>Internet connection</h2>
-  <p>To show lottery results and dream-card pictures, the app downloads public files from GitHub (raw.githubusercontent.com, operated by GitHub, Inc.). Both the Android and iOS apps also read the latest results from our results server hosted by Cloudflare, Inc. (atd-live.khuneversmile.workers.dev). When the "Realistic 3D" card style is on (the default for new installs of version 30 and later; you can switch to the classic drawings in Appearance), the Android app downloads those card pictures from GitHub Pages (khunok.github.io, also operated by GitHub, Inc.). Like any website, these services may receive technical information such as your IP address when files are downloaded. See the
+  <p>To show lottery results and dream-card pictures, the app downloads public files from GitHub (raw.githubusercontent.com, operated by GitHub, Inc.). Both the Android and iOS apps also read the latest results from our results server hosted by Cloudflare, Inc. (atd-live.khuneversmile.workers.dev). When the "Realistic 3D" card style is on (the default for new installs of version 30 and later; you can switch to the classic drawings in Appearance), the Android app downloads those card pictures from GitHub Pages (khunok.github.io, also operated by GitHub, Inc.). The Android app also downloads a small public file (promo.json) from the same GitHub location that only says whether to show a card for our other app; nothing about you is sent, and whether that app is installed is checked on your device only. Like any website, these services may receive technical information such as your IP address when files are downloaded. See the
   <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> and the
   <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
 
   <h2>Data stored on your device</h2>
-  <p>Downloaded results and pictures, the cards you mark with a star and your settings (theme, language, notifications) are kept on your device only. They are removed when you delete the app.</p>
+  <p>Downloaded results and pictures, the cards you mark with a star, recently viewed cards, the tickets you save in "My tickets" and your settings (theme, language, notifications) are kept on your device only. A shared picture is kept briefly in the app's cache so the chosen app can read it. All of this is removed when you delete the app.</p>
 
   <h2>Data security and deletion</h2>
   <p>All data the app sends or receives travels over encrypted connections (HTTPS). Because we have no accounts, we hold no personal data that could be deleted on request; deleting the app removes everything stored on your device. For data held by Google for ads, use the advertising ID settings described above.</p>
@@ -75,6 +82,10 @@
       <li>ရိုက်ထည့် (သို့) scan ဖတ်သော ထီလက်မှတ်နံပါတ်ကို ဖုန်းထဲမှာသာ စစ်ပြီး ဘယ်ကိုမှ မပို့ပါ။</li>
       <li><b>Android:</b> Google AdMob ကြော်ငြာများ ပြပါသည်။ ကြော်ငြာအတွက် Google က ကြော်ငြာ ID၊ IP လိပ်စာနှင့် ဖုန်းအချက်အလက်အချို့ကို သုံးနိုင်ပါသည်။ ဥပဒေအရ လိုအပ်သောနေရာများတွင် ခွင့်ပြုချက် အရင်တောင်းပြီး app menu ရှိ "Privacy settings" မှ ပြန်ပြောင်းနိုင်ပါသည်။</li>
       <li><b>Android:</b> ထီရလဒ်ကို အမြန်ပို့ရန် Firebase Cloud Messaging (Google) က ဖုန်းအမှတ်အသား (push token) တစ်ခုကို သုံးပါသည်။ ရလဒ်ပို့ရန်သာ သုံးပြီး ကြော်ငြာအတွက် မသုံးပါ။</li>
+      <li><b>Android:</b> app ကို ဘယ်လိုသုံးသလဲ (ဖွင့်သော စာမျက်နှာ၊ ကြော်ငြာ နှင့် မျှဝေမှု အကြိမ်) ကို Google Analytics for Firebase ဖြင့် ရေတွက်ပါသည်။ လက်မှတ်နံပါတ်၊ ရှာထားသောစာ နှင့် ကြော်ငြာ ID မပါပါ။</li>
+      <li>"ကျွန်ုပ်၏ လက်မှတ်များ" တွင် သိမ်းထားသော လက်မှတ်များကို ဖုန်းထဲတွင်သာ သိမ်း၍ ဖုန်းထဲတွင်သာ စစ်ပါသည်။ ဘယ်ကိုမှ မပို့ပါ။</li>
+      <li>မျှဝေသော ကတ်ပုံ / ရလဒ်ပုံကို ဖုန်းပေါ်တွင်သာ ပြုလုပ်ပြီး သင်ရွေးသော app သို့သာ ပို့ပါသည်။</li>
+      <li><b>Android:</b> အခြား app (မြထိုင်း ပြက္ခဒိန်) ကတ် ပြမပြ သိရန် promo.json ဖိုင်ငယ်ကို ဒေါင်းလုဒ်ဆွဲရုံသာ ဖြစ်ပြီး သင့်အချက်အလက် မပို့ပါ။</li>
       <li><b>iOS:</b> ကြော်ငြာ၊ analytics၊ tracking မရှိပါ။</li>
       <li><b>iOS:</b> ထီဖွင့်ရက် အသိပေးချက်များ (ဖွင့်ထားလျှင်) ကို ဖုန်းထဲတွင်သာ အချိန်ဇယားဖြင့် ပို့ပြီး push token မဖန်တီး၊ မပို့ပါ။</li>
       <li><b>iOS:</b> သိမ်းထားသော လက်မှတ်များ၊ ☆ ကတ်များနှင့် မကြာမီက ကြည့်ခဲ့သော ကတ်များကို ဖုန်းထဲတွင်သာ သိမ်းပြီး app ဖျက်လျှင် ပျက်သွားပါသည်။</li>
