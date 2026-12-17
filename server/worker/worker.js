@@ -244,7 +244,11 @@ export async function tick(env, nowMs) {
   });
   if (!res.ok) throw new Error("GLO HTTP " + res.status);
   const parsed = parseGlo(await res.json());
-  if (parsed.date !== today) return { waiting: "GLO still shows " + parsed.date };
+  if (parsed.date !== today) {
+    // diagnosis (Dec 2026): getLatestLottery switched only at ~16:20 on 16 Nov, 1 Dec, 17 Dec.
+    // Probe the date-based API too, to learn whether it fills earlier. Logged only, never published.
+    return { waiting: "GLO still shows " + parsed.date, probe: await probeChecking(today) };
+  }
 
   const m = merge(stored, parsed, nowMs);
   if (!m.changed) return { unchanged: true };
@@ -255,6 +259,24 @@ export async function tick(env, nowMs) {
     try { out.bot = await askBotToSave(env); } catch (e) { out.bot = "failed: " + e.message; }
   }
   return out;
+}
+
+/** What the date-based GLO API says for today: how many prize categories it already has. Never throws. */
+async function probeChecking(today) {
+  try {
+    const [y, m, d] = today.split("-");
+    const res = await fetch("https://www.glo.or.th/api/checking/getLotteryResult", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "A-Thousand-Dreams/1.0" },
+      body: JSON.stringify({ date: d, month: m, year: y }),
+    });
+    if (!res.ok) return "HTTP " + res.status;
+    const text = await res.text();
+    const first = /"first"\s*:\s*\{[^}]*?"value"\s*:\s*"(\d{6})"/.exec(text);
+    return { first: first ? first[1] : null, bytes: text.length };
+  } catch (e) {
+    return "error: " + (e.message || e);
+  }
 }
 
 // ---------------------------------------------------------------- HTTP
@@ -273,11 +295,27 @@ export async function handle(request, env, nowMs) {
     const r = await fetch(GITHUB_RAW + "lottery.json");   // nothing live yet: the bot's copy
     return new Response(await r.text(), { status: r.status, headers: HEADERS });
   }
+  if (url.pathname === "/log") {   // today's timeline (or ?date=YYYY-MM-DD): when GLO changed, what was published
+    const day = url.searchParams.get("date") || bangkokDate(nowMs);
+    const s = (await env.LOTTO.get("log:" + day)) || "[]";
+    return new Response(s, { headers: { ...HEADERS, "Cache-Control": "no-store" } });
+  }
   if (url.pathname === "/status") {
     const s = (await env.LOTTO.get("status")) || "{}";
     return new Response(s, { headers: { ...HEADERS, "Cache-Control": "no-store" } });
   }
   return new Response("Not found", { status: 404 });
+}
+
+/** Keep a per-day timeline in KV; a line is added only when the outcome differs from the last one. */
+async function appendLog(env, nowMs, result) {
+  const key = "log:" + bangkokDate(nowMs);
+  const log = (await env.LOTTO.get(key, "json")) || [];
+  const { push, bot, ...brief } = result;   // push/bot text changes every time; keep the outcome only
+  const line = JSON.stringify(brief);
+  if (log.length && log[log.length - 1].r === line) return;
+  log.push({ t: new Date(nowMs + 7 * 3600_000).toISOString().slice(11, 19), r: line, push, bot });
+  await env.LOTTO.put(key, JSON.stringify(log.slice(-200)), { expirationTtl: 60 * 86400 });
 }
 
 export default {
@@ -291,6 +329,7 @@ export default {
     // keep a small status for /status (only when something happened, to save KV writes)
     if (!result.skipped && !result.unchanged) {
       ctx.waitUntil(env.LOTTO.put("status", JSON.stringify({ at: new Date(now).toISOString(), ...result })));
+      ctx.waitUntil(appendLog(env, now, result));
     }
   },
 };

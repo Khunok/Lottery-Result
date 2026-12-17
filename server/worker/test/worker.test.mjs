@@ -196,3 +196,30 @@ test("KV writes stay far below the free limit (1000/day)", async () => {
   for (let m = 0; m < 5 * 60; m++) await W.tick(e, bkk("2026-11-01", 14, 0) + m * 60_000);   // all day, no result
   assert.ok(e.LOTTO.writes <= 5, "writes: " + e.LOTTO.writes);
 });
+
+test("waiting minutes are logged once per change, with the date-API probe, and served at /log", async () => {
+  const env = { LOTTO: new KV() };
+  const realFetch = globalThis.fetch, realNow = Date.now;
+  Date.now = () => bkk("2026-12-17", 15, 10);
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes("next_draw.json")) return new Response(JSON.stringify({ date: "2026-12-17" }));
+    if (u.includes("getLatestLottery")) return new Response(JSON.stringify(partialGlo(Object.keys(GLO.response.data), "2026-12-01")));
+    if (u.includes("getLotteryResult")) return new Response('{"response":{"data":{"first":{"number":[{"value":"605203"}]}}}}');
+    throw new Error("unexpected " + u);
+  };
+  try {
+    const waits = [];
+    const ctx = { waitUntil: (p) => waits.push(p) };
+    await worker.scheduled({}, env, ctx); await Promise.all(waits);
+    await worker.scheduled({}, env, ctx); await Promise.all(waits);
+  } finally { globalThis.fetch = realFetch; Date.now = realNow; }
+  // the waiting outcome is the same both minutes, so one line only
+  const log = await env.LOTTO.get("log:2026-12-17", "json");
+  assert.equal(log.length, 1);
+  assert.match(log[0].r, /GLO still shows 2026-12-01/);
+  assert.match(log[0].r, /605203/);
+  assert.equal(log[0].t, "15:10:00");
+  const res = await W.handle(new Request("https://x/log?date=2026-12-17"), env, Date.now());
+  assert.equal((await res.json()).length, 1);
+});
