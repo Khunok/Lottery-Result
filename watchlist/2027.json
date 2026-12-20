@@ -1,0 +1,15 @@
+{
+  "year": 2027,
+  "note": "A Thousand Dreams watch list. Add or remove a card by editing this list. 'dream' is the 3-digit dream number on the card; 'no' and 'name' are only for reading.",
+  "cards": [
+    { "dream": "326", "no": "840", "name": "ရေချိုး" },
+    { "dream": "569", "no": "062", "name": "ရေဘဲ" },
+    { "dream": "789", "no": "255", "name": "မိုင်းဗုံး" },
+    { "dream": "797", "no": "292", "name": "ဆပ်ပြာ" },
+    { "dream": "518", "no": "028", "name": "ယင်းနက်လူမျိုး" },
+    { "dream": "889", "no": "355", "name": "စောင့်မျှော်သူ" },
+    { "dream": "641", "no": "106", "name": "မိုးရွာ" },
+    { "dream": "840", "no": "326", "name": "ရှောက်ချိုသီး" },
+    { "dream": "045", "no": "501", "name": "နတ်သား" }
+  ]
+}
